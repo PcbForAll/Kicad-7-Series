@@ -124,14 +124,14 @@ export default function EligibilityCheck() {
                 <Label htmlFor="birth_country">Country of Birth *</Label>
                 <Select
                   value={formData.birth_country}
-                  onValueChange={(value) => setFormData({ ...formData, birth_country: value })}
+                  onValueChange={(value) => updateFormData('birth_country', value)}
                   required
                 >
                   <SelectTrigger data-testid="birth-country-select">
                     <SelectValue placeholder="Select your birth country" />
                   </SelectTrigger>
-                  <SelectContent>
-                    {countries.map(country => (
+                  <SelectContent className="max-h-[300px]">
+                    {countriesList.map(country => (
                       <SelectItem key={country} value={country}>
                         {country}
                       </SelectItem>
@@ -150,14 +150,14 @@ export default function EligibilityCheck() {
                 </p>
                 <Select
                   value={formData.chargeability_country}
-                  onValueChange={(value) => setFormData({ ...formData, chargeability_country: value })}
+                  onValueChange={(value) => updateFormData('chargeability_country', value)}
                 >
                   <SelectTrigger data-testid="spouse-country-select">
                     <SelectValue placeholder="Select spouse's birth country (if applicable)" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="max-h-[300px]">
                     <SelectItem value="none">Not applicable</SelectItem>
-                    {countries.map(country => (
+                    {countriesList.map(country => (
                       <SelectItem key={country} value={country}>
                         {country}
                       </SelectItem>
