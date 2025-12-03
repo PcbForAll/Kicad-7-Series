@@ -8,6 +8,7 @@ import EligibilityCheck from "@/pages/EligibilityCheck";
 import DVFormBuilder from "@/pages/DVFormBuilder";
 import PhotoChecker from "@/pages/PhotoChecker";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
+import ErrorBoundary from "@/components/ErrorBoundary";
 import "@/App.css";
 
 const ProtectedRoute = ({ children }) => {
@@ -61,13 +62,15 @@ function AppRoutes() {
 
 function App() {
   return (
-    <div className="App">
-      <BrowserRouter>
-        <AuthProvider>
-          <AppRoutes />
-        </AuthProvider>
-      </BrowserRouter>
-    </div>
+    <ErrorBoundary>
+      <div className="App">
+        <BrowserRouter>
+          <AuthProvider>
+            <AppRoutes />
+          </AuthProvider>
+        </BrowserRouter>
+      </div>
+    </ErrorBoundary>
   );
 }
 
