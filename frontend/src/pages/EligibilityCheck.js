@@ -175,7 +175,7 @@ export default function EligibilityCheck() {
                       type="radio"
                       name="education"
                       checked={formData.has_high_school}
-                      onChange={() => setFormData({ ...formData, has_high_school: true })}
+                      onChange={() => updateFormData('has_high_school', true)}
                       data-testid="has-highschool-yes"
                       className="w-4 h-4"
                     />
@@ -186,7 +186,7 @@ export default function EligibilityCheck() {
                       type="radio"
                       name="education"
                       checked={!formData.has_high_school}
-                      onChange={() => setFormData({ ...formData, has_high_school: false })}
+                      onChange={() => updateFormData('has_high_school', false)}
                       data-testid="has-highschool-no"
                       className="w-4 h-4"
                     />
@@ -203,7 +203,7 @@ export default function EligibilityCheck() {
                     <input
                       type="checkbox"
                       checked={formData.has_work_experience}
-                      onChange={(e) => setFormData({ ...formData, has_work_experience: e.target.checked })}
+                      onChange={(e) => updateFormData('has_work_experience', e.target.checked)}
                       data-testid="work-experience-check"
                       className="w-4 h-4"
                     />
@@ -217,13 +217,13 @@ export default function EligibilityCheck() {
                 <Label htmlFor="marital_status">Marital Status *</Label>
                 <Select
                   value={formData.marital_status}
-                  onValueChange={(value) => setFormData({ ...formData, marital_status: value })}
+                  onValueChange={(value) => updateFormData('marital_status', value)}
                   required
                 >
                   <SelectTrigger data-testid="marital-status-select">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="max-h-[200px]">
                     <SelectItem value="single">Single</SelectItem>
                     <SelectItem value="married">Married</SelectItem>
                     <SelectItem value="divorced">Divorced</SelectItem>
@@ -239,7 +239,16 @@ export default function EligibilityCheck() {
                   <input
                     type="checkbox"
                     checked={formData.has_children}
-                    onChange={(e) => setFormData({ ...formData, has_children: e.target.checked, children_count: e.target.checked ? 1 : 0 })}
+                    onChange={(e) => {
+                      const hasChildren = e.target.checked;
+                      requestAnimationFrame(() => {
+                        setFormData(prev => ({ 
+                          ...prev, 
+                          has_children: hasChildren, 
+                          children_count: hasChildren ? 1 : 0 
+                        }));
+                      });
+                    }}
                     data-testid="has-children-check"
                     className="w-4 h-4"
                   />
@@ -252,7 +261,7 @@ export default function EligibilityCheck() {
                     max="10"
                     placeholder="Number of children"
                     value={formData.children_count}
-                    onChange={(e) => setFormData({ ...formData, children_count: parseInt(e.target.value) || 0 })}
+                    onChange={(e) => updateFormData('children_count', parseInt(e.target.value) || 0)}
                     data-testid="children-count-input"
                     className="max-w-xs"
                   />
