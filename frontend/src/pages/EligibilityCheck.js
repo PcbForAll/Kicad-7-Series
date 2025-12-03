@@ -42,10 +42,18 @@ export default function EligibilityCheck() {
     children_count: 0
   });
 
-  const handleSubmit = async (e) => {
+  // Memoize countries list to prevent re-renders
+  const countriesList = useMemo(() => countries, []);
+
+  // Use useCallback to prevent function recreation on each render
+  const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
-    setLoading(true);
-    setResult(null);
+    
+    // Use requestAnimationFrame to defer state updates
+    requestAnimationFrame(() => {
+      setLoading(true);
+      setResult(null);
+    });
     
     try {
       const response = await axios.post(
@@ -53,15 +61,28 @@ export default function EligibilityCheck() {
         formData,
         { headers: getAuthHeaders() }
       );
-      setResult(response.data);
-      toast.success('Eligibility check complete!');
+      
+      // Defer state update to avoid ResizeObserver conflicts
+      requestAnimationFrame(() => {
+        setResult(response.data);
+        setLoading(false);
+        toast.success('Eligibility check complete!');
+      });
     } catch (error) {
       console.error('Eligibility check error:', error);
-      toast.error('Failed to check eligibility');
-    } finally {
-      setLoading(false);
+      requestAnimationFrame(() => {
+        setLoading(false);
+        toast.error('Failed to check eligibility');
+      });
     }
-  };
+  }, [formData]);
+
+  // Debounced form update handler
+  const updateFormData = useCallback((field, value) => {
+    requestAnimationFrame(() => {
+      setFormData(prev => ({ ...prev, [field]: value }));
+    });
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-emerald-50">
