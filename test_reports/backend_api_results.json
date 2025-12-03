@@ -1,0 +1,81 @@
+{
+  "total_tests": 12,
+  "passed_tests": 11,
+  "failed_tests": 1,
+  "success_rate": 91.66666666666666,
+  "test_results": [
+    {
+      "test": "Health Check",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:30.103500"
+    },
+    {
+      "test": "User Registration",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:30.408260"
+    },
+    {
+      "test": "Get Current User",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:30.450988"
+    },
+    {
+      "test": "Pre-Login Registration",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:30.710662"
+    },
+    {
+      "test": "User Login",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:30.971910"
+    },
+    {
+      "test": "Eligibility Check",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:31.008105"
+    },
+    {
+      "test": "DV Form Validation",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:31.046447"
+    },
+    {
+      "test": "DV Form Save",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:31.093281"
+    },
+    {
+      "test": "Photo Analysis",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:36.117615"
+    },
+    {
+      "test": "Get Applications",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:36.170353"
+    },
+    {
+      "test": "Invalid Endpoint",
+      "success": true,
+      "details": "",
+      "timestamp": "2025-12-03T10:26:36.203558"
+    },
+    {
+      "test": "Unauthorized Access",
+      "success": false,
+      "details": "Expected 401, got 403 - {'detail': 'Not authenticated'}",
+      "timestamp": "2025-12-03T10:26:36.237899"
+    }
+  ],
+  "timestamp": "2025-12-03T10:26:36.238400"
+}
