@@ -240,6 +240,12 @@ async def login(credentials: UserLogin):
     if not pwd_context.verify(credentials.password, user_doc['password_hash']):
         raise HTTPException(status_code=401, detail="Invalid credentials")
     
+    # Update last login
+    await db.users.update_one(
+        {"email": credentials.email},
+        {"$set": {"last_login": datetime.now(timezone.utc).isoformat()}}
+    )
+    
     user = User(**{k: v for k, v in user_doc.items() if k != 'password_hash'})
     token = create_access_token({"sub": user.id})
     
