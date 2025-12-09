@@ -87,35 +87,51 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Features Grid */}
-      <section className="bg-white py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Everything You Need to Win
+      {/* Features Section - Minimal Cards */}
+      <section className="bg-gray-50 py-24">
+        <div className="container mx-auto px-6 max-w-6xl">
+          {/* Section Header */}
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+              Everything you need
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-              Advanced AI technology guides you through every step of the DV Lottery process
+            <p className="text-xl text-gray-600">
+              Complete DV Lottery assistance from start to finish
             </p>
           </div>
           
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-            {features.map((feature, index) => {
+          {/* Feature Cards */}
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: CheckCircle,
+                title: 'Eligibility Check',
+                description: 'Instant verification of your DV Lottery eligibility based on country and qualifications'
+              },
+              {
+                icon: FileCheck,
+                title: 'Smart Validation',
+                description: 'AI-powered form checking prevents costly mistakes and ensures compliance'
+              },
+              {
+                icon: Camera,
+                title: 'Photo Compliance',
+                description: 'Advanced analysis ensures your photo meets strict U.S. government requirements'
+              }
+            ].map((feature, index) => {
               const Icon = feature.icon;
               return (
-                <Card
+                <div
                   key={index}
-                  className="card-hover border-2 hover:border-sky-200 transition-all"
+                  className="bg-white rounded-2xl p-8 border border-gray-100 hover:border-gray-200 hover:shadow-sm transition-all"
                   data-testid={`feature-card-${index}`}
                 >
-                  <CardContent className="p-6 space-y-3">
-                    <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-sky-50 to-emerald-50 flex items-center justify-center">
-                      <Icon className={`w-6 h-6 ${feature.color}`} />
-                    </div>
-                    <h3 className="text-xl font-bold">{feature.title}</h3>
-                    <p className="text-gray-600">{feature.description}</p>
-                  </CardContent>
-                </Card>
+                  <div className="w-12 h-12 bg-sky-50 rounded-xl flex items-center justify-center mb-6">
+                    <Icon className="w-6 h-6 text-sky-600" strokeWidth={2} />
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-3">{feature.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{feature.description}</p>
+                </div>
               );
             })}
           </div>
