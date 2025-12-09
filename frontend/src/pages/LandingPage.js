@@ -3,59 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { CheckCircle, ArrowRight, Shield, Sparkles, FileCheck, Camera } from 'lucide-react';
 
-const languages = [
-  { code: 'en', name: 'English', flag: '🇺🇸' },
-  { code: 'es', name: 'Español', flag: '🇪🇸' },
-  { code: 'fr', name: 'Français', flag: '🇫🇷' },
-  { code: 'ar', name: 'العربية', flag: '🇸🇦' },
-  { code: 'he', name: 'עברית', flag: '🇮🇱' },
-  { code: 'am', name: 'አማርኛ', flag: '🇪🇹' },
-  { code: 'ru', name: 'Русский', flag: '🇷🇺' },
-  { code: 'hi', name: 'हिन्दी', flag: '🇮🇳' },
-];
-
 export default function LandingPage() {
   const navigate = useNavigate();
-  const [selectedLang, setSelectedLang] = useState('en');
-
-  const features = [
-    {
-      icon: CheckCircle,
-      title: 'Eligibility Checker',
-      description: 'Instant AI-powered eligibility verification based on your country and qualifications',
-      color: 'text-sky-600'
-    },
-    {
-      icon: FileCheck,
-      title: 'Smart Form Assistant',
-      description: 'AI validates your DV form data in real-time, preventing costly mistakes',
-      color: 'text-emerald-600'
-    },
-    {
-      icon: Camera,
-      title: 'Photo Compliance AI',
-      description: 'Advanced image analysis ensures your photo meets strict U.S. government specs',
-      color: 'text-violet-600'
-    },
-    {
-      icon: Globe,
-      title: '8 Languages Supported',
-      description: 'Complete multilingual support for global accessibility',
-      color: 'text-amber-600'
-    },
-    {
-      icon: Shield,
-      title: 'Secure & Private',
-      description: 'Bank-level encryption keeps your personal data completely secure',
-      color: 'text-rose-600'
-    },
-    {
-      icon: Bell,
-      title: 'Smart Reminders',
-      description: 'Never miss deadlines with automated notifications and result checking',
-      color: 'text-cyan-600'
-    },
-  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-emerald-50">
