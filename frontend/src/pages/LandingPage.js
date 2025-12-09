@@ -206,47 +206,55 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* How It Works - Clean Steps */}
-      <section className="py-24">
-        <div className="container mx-auto px-6 max-w-4xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
-              Simple process
+      {/* Premium Process Section */}
+      <section className="py-24 md:py-32 bg-white">
+        <div className="container mx-auto px-6 max-w-5xl">
+          {/* Section Header */}
+          <div className="text-center mb-20">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 tracking-tight">
+              Simple, guided process
             </h2>
-            <p className="text-xl text-gray-600">
-              Three steps to your DV application
+            <p className="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto">
+              Complete your application in three easy steps
             </p>
           </div>
           
-          <div className="space-y-6">
+          {/* Premium Steps */}
+          <div className="space-y-8">
             {[
               {
                 number: '1',
                 title: 'Check Eligibility',
-                description: 'Verify you qualify based on country, education, and work experience'
+                description: 'Verify you qualify based on country, education, and work experience',
+                gradient: 'from-green-500 to-emerald-600'
               },
               {
                 number: '2',
                 title: 'Complete Application',
-                description: 'AI validates your form and photo for government compliance'
+                description: 'AI validates your form and photo for government compliance',
+                gradient: 'from-sky-500 to-blue-600'
               },
               {
                 number: '3',
                 title: 'Submit & Track',
-                description: 'Export your data and track your application status'
+                description: 'Export your data and track your application status',
+                gradient: 'from-cyan-500 to-sky-600'
               }
             ].map((item, index) => (
               <div
                 key={index}
-                className="flex gap-6 items-start p-8 bg-white border border-gray-100 rounded-2xl hover:border-gray-200 transition-all"
+                className="flex gap-8 items-start p-10 bg-gradient-to-br from-gray-50 to-white border border-gray-100 rounded-3xl hover:shadow-lg transition-all duration-300"
                 data-testid={`step-${index}`}
               >
-                <div className="flex-shrink-0 w-12 h-12 bg-sky-600 rounded-xl flex items-center justify-center text-white font-semibold text-lg">
+                {/* Number Badge */}
+                <div className={`flex-shrink-0 w-16 h-16 bg-gradient-to-br ${item.gradient} rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg`}>
                   {item.number}
                 </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{item.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{item.description}</p>
+                
+                {/* Content */}
+                <div className="flex-1 pt-2">
+                  <h3 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">{item.title}</h3>
+                  <p className="text-gray-600 text-lg leading-relaxed">{item.description}</p>
                 </div>
               </div>
             ))}
