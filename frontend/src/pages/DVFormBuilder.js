@@ -402,21 +402,21 @@ export default function DVFormBuilder() {
 
               <div className="space-y-2">
                 <Label htmlFor="country">Country *</Label>
-                <Select
+                <select
+                  id="country"
                   value={formData.country}
-                  onValueChange={(value) => updateFormData('country', value)}
+                  onChange={(e) => updateFormData('country', e.target.value)}
+                  className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm ring-offset-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  data-testid="country-select"
+                  required
                 >
-                  <SelectTrigger data-testid="country-select">
-                    <SelectValue placeholder="Select country" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {countries.map(country => (
-                      <SelectItem key={country} value={country}>
-                        {country}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  <option value="">Select country</option>
+                  {countries.map(country => (
+                    <option key={country} value={country}>
+                      {country}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
