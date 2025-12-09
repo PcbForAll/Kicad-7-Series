@@ -262,23 +262,29 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA Section - Minimal */}
-      <section className="py-24 bg-gray-50">
-        <div className="container mx-auto px-6 max-w-4xl text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
-            Ready to get started?
+      {/* Premium CTA Section with Gradient */}
+      <section className="py-24 md:py-32 bg-gradient-to-br from-sky-600 via-sky-500 to-cyan-500 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+        </div>
+        
+        <div className="container mx-auto px-6 max-w-4xl text-center relative z-10">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight">
+            Ready to Get Started?
           </h2>
-          <p className="text-xl text-gray-600 mb-10">
+          <p className="text-xl md:text-2xl text-sky-50 mb-12 max-w-2xl mx-auto leading-relaxed">
             Join thousands using AI-powered tools to complete their DV application
           </p>
           <Button
             size="lg"
-            className="bg-sky-600 hover:bg-sky-700 text-white px-8 h-12 text-base rounded-xl shadow-sm"
+            className="bg-white text-sky-600 hover:bg-gray-50 px-10 h-14 text-lg rounded-xl shadow-2xl hover:shadow-xl transition-all font-semibold"
             onClick={() => navigate('/auth')}
             data-testid="cta-start-button"
           >
             Start Your Application
-            <ArrowRight className="w-4 h-4 ml-2" />
+            <ArrowRight className="w-5 h-5 ml-2" />
           </Button>
         </div>
       </section>
