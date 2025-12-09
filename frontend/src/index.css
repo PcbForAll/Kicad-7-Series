@@ -21,9 +21,22 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
-/* Hide Emergent badge */
-iframe[src*="emergent"] {
+/* Hide any Emergent badges or branding */
+iframe[src*="emergent"],
+.emergent-badge,
+#emergent-badge,
+[aria-label*="Emergent"],
+[aria-label*="emergent"],
+[title*="Emergent"],
+[title*="emergent"],
+button[class*="emergent"],
+div[class*="emergent"],
+a[href*="emergent"][href*="badge"],
+a[href*="app.emergent.sh"] {
   display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 /* Clean scrollbar */
