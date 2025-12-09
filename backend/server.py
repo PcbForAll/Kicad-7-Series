@@ -48,7 +48,10 @@ class User(BaseModel):
     email: EmailStr
     full_name: str
     language: str = "en"
+    role: str = "user"  # 'user' | 'admin'
+    hasPaid: bool = False
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    last_login: Optional[datetime] = None
 
 class UserCreate(BaseModel):
     email: EmailStr
