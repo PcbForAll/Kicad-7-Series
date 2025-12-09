@@ -396,7 +396,7 @@ export default function DVFormBuilder() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="country">Country *</Label>
+                <Label htmlFor="country">Country (Residence) *</Label>
                 <select
                   id="country"
                   value={formData.country}
@@ -406,9 +406,9 @@ export default function DVFormBuilder() {
                   required
                 >
                   <option value="">Select country</option>
-                  {countries.map(country => (
-                    <option key={country} value={country}>
-                      {country}
+                  {ALL_COUNTRIES.map(country => (
+                    <option key={country.code} value={country.name}>
+                      {country.name}
                     </option>
                   ))}
                 </select>
