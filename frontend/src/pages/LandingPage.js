@@ -114,56 +114,53 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Premium Features Section */}
-      <section className="py-24 md:py-32 bg-gradient-to-b from-gray-50 to-white">
-        <div className="container mx-auto px-6 max-w-7xl">
+      {/* Flat Features Section */}
+      <section className="py-24 bg-gray-50 border-t border-gray-200">
+        <div className="container mx-auto px-8 max-w-7xl">
           {/* Section Header */}
-          <div className="text-center mb-20">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 tracking-tight">
-              Everything you need to succeed
+          <div className="text-center mb-16">
+            <h2 className="text-5xl font-bold text-black mb-4 tracking-tight">
+              Everything you need
             </h2>
-            <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Complete DV Lottery assistance powered by advanced AI
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Complete DV Lottery assistance powered by AI
             </p>
           </div>
           
-          {/* Premium Feature Cards */}
-          <div className="grid md:grid-cols-3 gap-8">
+          {/* Flat Feature Cards */}
+          <div className="grid md:grid-cols-3 gap-6">
             {[
               {
                 icon: CheckCircle,
                 title: 'Eligibility Check',
-                description: 'Instant AI-powered verification of your DV Lottery eligibility.',
-                gradient: 'from-green-500 to-emerald-600'
+                description: 'Instant AI-powered verification of your DV Lottery eligibility.'
               },
               {
                 icon: FileCheck,
-                title: 'Smart Form Validation',
-                description: 'AI checks your DV form in real time and prevents costly mistakes.',
-                gradient: 'from-sky-500 to-blue-600'
+                title: 'Smart Validation',
+                description: 'AI checks your DV form in real time and prevents costly mistakes.'
               },
               {
                 icon: Camera,
-                title: 'Photo Compliance AI',
-                description: 'Advanced image analysis ensures your photo meets all U.S. government requirements.',
-                gradient: 'from-cyan-500 to-sky-600'
+                title: 'Photo Compliance',
+                description: 'Advanced analysis ensures your photo meets all U.S. requirements.'
               }
             ].map((feature, index) => {
               const Icon = feature.icon;
               return (
                 <div
                   key={index}
-                  className="group bg-white rounded-3xl p-10 border border-gray-100 hover:border-gray-200 hover:shadow-2xl transition-all duration-300"
+                  className="bg-white border border-gray-200 rounded-lg p-6"
                   data-testid={`feature-card-${index}`}
                 >
                   {/* Icon */}
-                  <div className={`w-16 h-16 bg-gradient-to-br ${feature.gradient} rounded-2xl flex items-center justify-center mb-8 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                    <Icon className="w-8 h-8 text-white" strokeWidth={2.5} />
+                  <div className="w-12 h-12 bg-blue-600 rounded flex items-center justify-center mb-6">
+                    <Icon className="w-6 h-6 text-white" strokeWidth={2.5} />
                   </div>
                   
                   {/* Content */}
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4">{feature.title}</h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">{feature.description}</p>
+                  <h3 className="text-xl font-bold text-black mb-3">{feature.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{feature.description}</p>
                 </div>
               );
             })}
