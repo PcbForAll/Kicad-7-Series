@@ -32,6 +32,7 @@ function AppRoutes() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/auth" element={<AuthPage />} />
+        <Route path="/pricing" element={<ProtectedRoute><PricingPage /></ProtectedRoute>} />
         <Route
           path="/dashboard"
           element={
@@ -52,7 +53,9 @@ function AppRoutes() {
           path="/dv-form"
           element={
             <ProtectedRoute>
-              <DVFormBuilder />
+              <PaymentGuard>
+                <DVFormBuilder />
+              </PaymentGuard>
             </ProtectedRoute>
           }
         />
@@ -60,8 +63,18 @@ function AppRoutes() {
           path="/photo-checker"
           element={
             <ProtectedRoute>
-              <PhotoChecker />
+              <PaymentGuard>
+                <PhotoChecker />
+              </PaymentGuard>
             </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <AdminRoute>
+              <AdminDashboard />
+            </AdminRoute>
           }
         />
       </Routes>
