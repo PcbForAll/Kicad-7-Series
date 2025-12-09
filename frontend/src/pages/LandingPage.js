@@ -289,46 +289,60 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Footer - Minimal & Clean */}
-      <footer className="border-t border-gray-100 py-16 bg-white">
-        <div className="container mx-auto px-6 max-w-6xl">
-          <div className="grid md:grid-cols-4 gap-12 mb-12">
-            {/* Brand */}
-            <div className="md:col-span-2">
+      {/* Premium Footer */}
+      <footer className="border-t border-gray-100 py-16 md:py-20 bg-white">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <div className="grid md:grid-cols-12 gap-12 mb-12">
+            {/* Brand - Takes more space */}
+            <div className="md:col-span-5">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-8 h-8 bg-sky-600 rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 bg-gradient-to-br from-sky-500 to-sky-600 rounded-lg flex items-center justify-center shadow-sm">
                   <CheckCircle className="w-5 h-5 text-white" strokeWidth={2.5} />
                 </div>
-                <span className="text-lg font-semibold text-gray-900">DV Master</span>
+                <span className="text-xl font-semibold text-gray-900">DV Master</span>
               </div>
-              <p className="text-gray-600 leading-relaxed max-w-sm">
-                AI-powered platform for DV Lottery applications. 
-                Secure, compliant, and easy to use.
+              <p className="text-gray-600 leading-relaxed max-w-md text-lg">
+                AI-powered platform for DV Lottery applications. Secure, compliant, and designed to help you succeed.
               </p>
             </div>
             
-            {/* Product */}
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-4">Product</h4>
-              <ul className="space-y-3 text-sm text-gray-600">
-                <li className="hover:text-gray-900 cursor-pointer transition-colors">Eligibility Checker</li>
-                <li className="hover:text-gray-900 cursor-pointer transition-colors">Form Validator</li>
-                <li className="hover:text-gray-900 cursor-pointer transition-colors">Photo Analyzer</li>
+            {/* Quick Links */}
+            <div className="md:col-span-3">
+              <h4 className="font-semibold text-gray-900 mb-5 text-lg">Quick Links</h4>
+              <ul className="space-y-3 text-gray-600">
+                <li className="hover:text-sky-600 cursor-pointer transition-colors">Eligibility Check</li>
+                <li className="hover:text-sky-600 cursor-pointer transition-colors">Form Validator</li>
+                <li className="hover:text-sky-600 cursor-pointer transition-colors">Photo Analyzer</li>
               </ul>
             </div>
             
             {/* Legal */}
-            <div>
-              <h4 className="font-semibold text-gray-900 mb-4">Legal</h4>
-              <ul className="space-y-3 text-sm text-gray-600">
-                <li className="hover:text-gray-900 cursor-pointer transition-colors">Privacy Policy</li>
-                <li className="hover:text-gray-900 cursor-pointer transition-colors">Terms of Service</li>
+            <div className="md:col-span-4">
+              <h4 className="font-semibold text-gray-900 mb-5 text-lg">Legal</h4>
+              <ul className="space-y-3 text-gray-600">
+                <li className="hover:text-sky-600 cursor-pointer transition-colors">Privacy Policy</li>
+                <li className="hover:text-sky-600 cursor-pointer transition-colors">Terms of Service</li>
               </ul>
+              
+              {/* Disclaimer */}
+              <div className="mt-6 p-4 bg-gray-50 rounded-xl">
+                <p className="text-xs text-gray-500 leading-relaxed">
+                  Not affiliated with the U.S. Government. For official DV Lottery information, 
+                  visit <span className="font-medium">dvprogram.state.gov</span>
+                </p>
+              </div>
             </div>
           </div>
           
-          <div className="border-t border-gray-100 pt-8 text-center text-sm text-gray-500">
-            © 2025 DV Master. Not affiliated with the U.S. Government.
+          {/* Bottom Bar */}
+          <div className="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-sm text-gray-500">
+              © 2025 DV Master. All rights reserved.
+            </p>
+            <div className="flex items-center gap-6 text-sm text-gray-500">
+              <span className="hover:text-gray-900 cursor-pointer transition-colors">Status</span>
+              <span className="hover:text-gray-900 cursor-pointer transition-colors">Support</span>
+            </div>
           </div>
         </div>
       </footer>
