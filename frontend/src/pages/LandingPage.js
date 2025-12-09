@@ -186,22 +186,23 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-r from-sky-600 to-emerald-600 text-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
-            Ready to Start Your Journey?
+      {/* CTA Section - Minimal */}
+      <section className="py-24 bg-gray-50">
+        <div className="container mx-auto px-6 max-w-4xl text-center">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 tracking-tight">
+            Ready to get started?
           </h2>
-          <p className="text-lg md:text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-            Join thousands of applicants using AI-powered tools to maximize their chances
+          <p className="text-xl text-gray-600 mb-10">
+            Join thousands using AI-powered tools to complete their DV application
           </p>
           <Button
             size="lg"
-            className="bg-white text-sky-600 hover:bg-gray-100 text-lg px-8 py-6"
+            className="bg-sky-600 hover:bg-sky-700 text-white px-8 h-12 text-base rounded-xl shadow-sm"
             onClick={() => navigate('/auth')}
             data-testid="cta-start-button"
           >
-            Start Your DV Application Now
+            Start Your Application
+            <ArrowRight className="w-4 h-4 ml-2" />
           </Button>
         </div>
       </section>
