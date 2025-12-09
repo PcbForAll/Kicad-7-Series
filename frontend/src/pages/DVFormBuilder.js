@@ -317,24 +317,25 @@ export default function DVFormBuilder() {
 
               <div className="space-y-2">
                 <Label htmlFor="birth_country">Country of Birth *</Label>
-                <Select
+                <select
+                  id="birth_country"
                   value={formData.birth_country}
-                  onValueChange={(value) => {
+                  onChange={(e) => {
+                    const value = e.target.value;
                     updateFormData('birth_country', value);
                     updateFormData('country_eligibility', value);
                   }}
+                  className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm ring-offset-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  data-testid="birth-country-select"
+                  required
                 >
-                  <SelectTrigger data-testid="birth-country-select">
-                    <SelectValue placeholder="Select country" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {countries.map(country => (
-                      <SelectItem key={country} value={country}>
-                        {country}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  <option value="">Select country</option>
+                  {DV_ELIGIBLE_COUNTRIES.map(country => (
+                    <option key={country} value={country}>
+                      {country}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
           </CardContent>
