@@ -1,18 +1,18 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { CheckCircle, ArrowRight, Shield, Sparkles, FileCheck, Camera } from 'lucide-react';
+import { CheckCircle, ArrowRight, Shield, FileCheck, Camera, Check } from 'lucide-react';
 
 export default function LandingPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Clean, Minimal Header */}
-      <header className="border-b border-gray-100">
+    <div className="min-h-screen bg-gradient-to-b from-white to-gray-50">
+      {/* Premium Header */}
+      <header className="border-b border-gray-100 bg-white/80 backdrop-blur-sm sticky top-0 z-50">
         <div className="container mx-auto px-6 py-4 flex justify-between items-center max-w-7xl">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-sky-600 rounded-lg flex items-center justify-center">
+            <div className="w-8 h-8 bg-gradient-to-br from-sky-500 to-sky-600 rounded-lg flex items-center justify-center shadow-sm">
               <CheckCircle className="w-5 h-5 text-white" strokeWidth={2.5} />
             </div>
             <span className="text-xl font-semibold text-gray-900">DV Master</span>
@@ -21,7 +21,7 @@ export default function LandingPage() {
           <Button
             variant="ghost"
             onClick={() => navigate('/auth')}
-            className="text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+            className="text-gray-600 hover:text-gray-900 hover:bg-gray-50 font-medium"
             data-testid="signin-button"
           >
             Sign in
