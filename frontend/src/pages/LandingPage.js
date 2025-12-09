@@ -138,47 +138,47 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-sky-50 to-emerald-50">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Simple 3-Step Process
+      {/* How It Works - Clean Steps */}
+      <section className="py-24">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 tracking-tight">
+              Simple process
             </h2>
-            <p className="text-lg text-gray-600">
-              From eligibility to submission in minutes
+            <p className="text-xl text-gray-600">
+              Three steps to your DV application
             </p>
           </div>
           
-          <div className="max-w-4xl mx-auto space-y-8">
+          <div className="space-y-6">
             {[
               {
-                step: '01',
+                number: '1',
                 title: 'Check Eligibility',
-                description: 'Our AI instantly verifies if you qualify based on your country, education, and experience'
+                description: 'Verify you qualify based on country, education, and work experience'
               },
               {
-                step: '02',
-                title: 'Complete Your Application',
-                description: 'Smart form validation catches errors in real-time, AI analyzes your photo for compliance'
+                number: '2',
+                title: 'Complete Application',
+                description: 'AI validates your form and photo for government compliance'
               },
               {
-                step: '03',
+                number: '3',
                 title: 'Submit & Track',
-                description: 'Export your validated data, submit to official site, and we\'ll auto-check your results'
+                description: 'Export your data and track your application status'
               }
             ].map((item, index) => (
               <div
                 key={index}
-                className="flex gap-6 items-start bg-white p-6 rounded-2xl shadow-sm card-hover"
+                className="flex gap-6 items-start p-8 bg-white border border-gray-100 rounded-2xl hover:border-gray-200 transition-all"
                 data-testid={`step-${index}`}
               >
-                <div className="flex-shrink-0 w-16 h-16 rounded-full bg-gradient-to-br from-sky-600 to-emerald-600 flex items-center justify-center text-white font-bold text-xl">
-                  {item.step}
+                <div className="flex-shrink-0 w-12 h-12 bg-sky-600 rounded-xl flex items-center justify-center text-white font-semibold text-lg">
+                  {item.number}
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold mb-2">{item.title}</h3>
-                  <p className="text-gray-600 text-lg">{item.description}</p>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">{item.title}</h3>
+                  <p className="text-gray-600 leading-relaxed">{item.description}</p>
                 </div>
               </div>
             ))}
