@@ -29,62 +29,124 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Hero Section - Clean & Minimal */}
-      <section className="container mx-auto px-6 py-24 md:py-32 max-w-4xl">
-        <div className="text-center space-y-8 fade-in">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-sky-50 rounded-full border border-sky-100">
-            <Sparkles className="w-4 h-4 text-sky-600" />
-            <span className="text-sm font-medium text-sky-700">AI-Powered DV Lottery Platform</span>
-          </div>
-          
-          {/* Headline */}
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-tight tracking-tight">
-            Your path to the
-            <br />
-            <span className="text-sky-600">American Dream</span>
-          </h1>
-          
-          {/* Subheadline */}
-          <p className="text-xl md:text-2xl text-gray-600 max-w-2xl mx-auto leading-relaxed">
-            Complete your DV Lottery application with confidence. AI-powered validation, 
-            photo compliance, and zero mistakes.
-          </p>
-          
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-            <Button
-              size="lg"
-              className="bg-sky-600 hover:bg-sky-700 text-white px-8 h-12 text-base rounded-xl shadow-sm"
-              onClick={() => navigate('/auth')}
-              data-testid="get-started-button"
-            >
-              Get Started
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="px-8 h-12 text-base rounded-xl border-gray-200 hover:bg-gray-50"
-              onClick={() => navigate('/eligibility')}
-              data-testid="check-eligibility-button"
-            >
-              Check Eligibility
-            </Button>
-          </div>
-          
-          {/* Trust Indicators */}
-          <div className="flex items-center justify-center gap-8 pt-8 text-sm text-gray-500">
-            <div className="flex items-center gap-2">
-              <CheckCircle className="w-4 h-4 text-green-600" />
-              <span>100% Compliant</span>
+      {/* Premium Hero Section with Visual */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-white via-sky-50/30 to-white">
+        <div className="container mx-auto px-6 py-20 md:py-32 max-w-7xl">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left: Content */}
+            <div className="space-y-8 fade-in">
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full border border-gray-200 shadow-sm">
+                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                <span className="text-sm font-medium text-gray-700">AI-Powered DV Lottery Platform</span>
+              </div>
+              
+              {/* Headline */}
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-gray-900 leading-[1.1] tracking-tight">
+                Your Path to the{' '}
+                <span className="bg-gradient-to-r from-sky-600 to-cyan-600 bg-clip-text text-transparent">
+                  American Dream
+                </span>
+                , Made Simple
+              </h1>
+              
+              {/* Subheadline */}
+              <p className="text-xl md:text-2xl text-gray-600 leading-relaxed max-w-xl">
+                AI-powered tools to complete your DV Lottery application with accuracy, 
+                photo compliance, and zero mistakes. Fast, secure, and easy.
+              </p>
+              
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+                <Button
+                  size="lg"
+                  className="bg-sky-600 hover:bg-sky-700 text-white px-8 h-14 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all font-medium"
+                  onClick={() => navigate('/auth')}
+                  data-testid="get-started-button"
+                >
+                  Start Your Application
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="px-8 h-14 text-lg rounded-xl border-gray-300 hover:bg-gray-50 hover:border-gray-400 transition-all font-medium"
+                  onClick={() => navigate('/eligibility')}
+                  data-testid="check-eligibility-button"
+                >
+                  Check Eligibility
+                </Button>
+              </div>
+              
+              {/* Trust Badges */}
+              <div className="flex flex-wrap items-center gap-6 pt-4 text-sm text-gray-600">
+                <div className="flex items-center gap-2">
+                  <Check className="w-4 h-4 text-green-600" strokeWidth={3} />
+                  <span className="font-medium">100% Compliant</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-sky-600" strokeWidth={2.5} />
+                  <span className="font-medium">Secure & Private</span>
+                </div>
+                <div className="text-xs text-gray-500">
+                  Not affiliated with U.S. Government
+                </div>
+              </div>
             </div>
-            <div className="flex items-center gap-2">
-              <Shield className="w-4 h-4 text-sky-600" />
-              <span>Secure & Private</span>
+            
+            {/* Right: Visual Element */}
+            <div className="relative lg:block hidden">
+              <div className="relative">
+                {/* Main Visual Card */}
+                <div className="bg-white rounded-2xl shadow-2xl p-8 border border-gray-100">
+                  <div className="space-y-6">
+                    {/* Mock Dashboard Header */}
+                    <div className="flex items-center justify-between pb-4 border-b border-gray-100">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 bg-gradient-to-br from-sky-500 to-cyan-500 rounded-lg flex items-center justify-center">
+                          <CheckCircle className="w-6 h-6 text-white" strokeWidth={2.5} />
+                        </div>
+                        <div>
+                          <div className="text-sm font-semibold text-gray-900">DV Application</div>
+                          <div className="text-xs text-gray-500">AI-Validated</div>
+                        </div>
+                      </div>
+                      <div className="px-3 py-1 bg-green-50 rounded-full">
+                        <span className="text-xs font-semibold text-green-700">Verified</span>
+                      </div>
+                    </div>
+                    
+                    {/* Status Items */}
+                    <div className="space-y-4">
+                      {[
+                        { label: 'Eligibility Check', status: 'Complete', color: 'green' },
+                        { label: 'Form Validation', status: 'Complete', color: 'green' },
+                        { label: 'Photo Compliance', status: 'Verified', color: 'sky' }
+                      ].map((item, idx) => (
+                        <div key={idx} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                          <div className="flex items-center gap-3">
+                            <div className={`w-8 h-8 bg-${item.color}-100 rounded-lg flex items-center justify-center`}>
+                              <Check className={`w-4 h-4 text-${item.color}-600`} strokeWidth={3} />
+                            </div>
+                            <span className="text-sm font-medium text-gray-700">{item.label}</span>
+                          </div>
+                          <span className={`text-xs font-semibold text-${item.color}-600`}>{item.status}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Floating Elements */}
+                <div className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-cyan-400 to-sky-500 rounded-2xl opacity-20 blur-xl"></div>
+                <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-gradient-to-br from-sky-400 to-cyan-500 rounded-2xl opacity-20 blur-xl"></div>
+              </div>
             </div>
           </div>
         </div>
+        
+        {/* Background Pattern */}
+        <div className="absolute inset-0 bg-grid-gray-100 opacity-50 pointer-events-none"></div>
       </section>
 
       {/* Features Section - Minimal Cards */}
