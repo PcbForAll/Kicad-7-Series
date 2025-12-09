@@ -7,13 +7,23 @@ import Dashboard from "@/pages/Dashboard";
 import EligibilityCheck from "@/pages/EligibilityCheck";
 import DVFormBuilder from "@/pages/DVFormBuilder";
 import PhotoChecker from "@/pages/PhotoChecker";
+import PricingPage from "@/pages/PricingPage";
+import AdminDashboard from "@/pages/AdminDashboard";
 import { AuthProvider, useAuth } from "@/context/AuthContext";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import PaymentGuard from "@/components/PaymentGuard";
 import "@/App.css";
 
 const ProtectedRoute = ({ children }) => {
   const { user } = useAuth();
   return user ? children : <Navigate to="/auth" replace />;
+};
+
+const AdminRoute = ({ children }) => {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/auth" replace />;
+  if (user.role !== 'admin') return <Navigate to="/" replace />;
+  return children;
 };
 
 function AppRoutes() {
