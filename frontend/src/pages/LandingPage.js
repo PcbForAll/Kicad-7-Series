@@ -7,42 +7,25 @@ export default function LandingPage() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-sky-50 via-white to-emerald-50">
-      {/* Header */}
-      <header className="border-b bg-white/80 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
+    <div className="min-h-screen bg-white">
+      {/* Clean, Minimal Header */}
+      <header className="border-b border-gray-100">
+        <div className="container mx-auto px-6 py-4 flex justify-between items-center max-w-7xl">
           <div className="flex items-center gap-2">
-            <Award className="w-8 h-8 text-sky-600" />
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-sky-600 to-emerald-600 bg-clip-text text-transparent">
-              DV Master
-            </h1>
+            <div className="w-8 h-8 bg-sky-600 rounded-lg flex items-center justify-center">
+              <CheckCircle className="w-5 h-5 text-white" strokeWidth={2.5} />
+            </div>
+            <span className="text-xl font-semibold text-gray-900">DV Master</span>
           </div>
           
-          <div className="flex items-center gap-4">
-            <Select value={selectedLang} onValueChange={setSelectedLang}>
-              <SelectTrigger className="w-[160px]" data-testid="language-selector">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {languages.map(lang => (
-                  <SelectItem key={lang.code} value={lang.code}>
-                    <span className="flex items-center gap-2">
-                      <span>{lang.flag}</span>
-                      <span>{lang.name}</span>
-                    </span>
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            
-            <Button
-              variant="outline"
-              onClick={() => navigate('/auth')}
-              data-testid="signin-button"
-            >
-              Sign In
-            </Button>
-          </div>
+          <Button
+            variant="ghost"
+            onClick={() => navigate('/auth')}
+            className="text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+            data-testid="signin-button"
+          >
+            Sign in
+          </Button>
         </div>
       </header>
 
