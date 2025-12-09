@@ -188,6 +188,11 @@ async def get_current_user(user_id: str = Depends(verify_token)) -> User:
         raise HTTPException(status_code=404, detail="User not found")
     return User(**user_doc)
 
+async def get_admin_user(current_user: User = Depends(get_current_user)) -> User:
+    if current_user.role != "admin":
+        raise HTTPException(status_code=403, detail="Admin access required")
+    return current_user
+
 # Ineligible countries list (simplified - would need full list in production)
 INELIGIBLE_COUNTRIES = [
     "Bangladesh", "Brazil", "Canada", "China", "Colombia", "Dominican Republic",
