@@ -142,6 +142,25 @@ class PhotoAnalysisResponse(BaseModel):
     recommendations: List[str]
     details: Dict[str, Any]
 
+class Payment(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    user_id: str
+    provider: str = "paypal"
+    order_id: str
+    amount: float
+    currency: str = "USD"
+    status: str  # 'created' | 'approved' | 'completed' | 'failed'
+    paid_at: Optional[datetime] = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class CreatePaymentRequest(BaseModel):
+    amount: float = 49.00
+    currency: str = "USD"
+
+class CapturePaymentRequest(BaseModel):
+    order_id: str
+
 # ============ UTILITIES ============
 
 def create_access_token(data: dict) -> str:
