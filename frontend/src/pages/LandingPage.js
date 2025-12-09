@@ -207,40 +207,46 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300 py-12">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
-            <div>
+      {/* Footer - Minimal & Clean */}
+      <footer className="border-t border-gray-100 py-16 bg-white">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <div className="grid md:grid-cols-4 gap-12 mb-12">
+            {/* Brand */}
+            <div className="md:col-span-2">
               <div className="flex items-center gap-2 mb-4">
-                <Award className="w-6 h-6 text-sky-400" />
-                <span className="text-xl font-bold text-white">DV Master</span>
+                <div className="w-8 h-8 bg-sky-600 rounded-lg flex items-center justify-center">
+                  <CheckCircle className="w-5 h-5 text-white" strokeWidth={2.5} />
+                </div>
+                <span className="text-lg font-semibold text-gray-900">DV Master</span>
               </div>
-              <p className="text-sm">
-                AI-powered platform for DV Lottery applications.
-                Compliant, secure, and multilingual.
+              <p className="text-gray-600 leading-relaxed max-w-sm">
+                AI-powered platform for DV Lottery applications. 
+                Secure, compliant, and easy to use.
               </p>
             </div>
+            
+            {/* Product */}
             <div>
-              <h4 className="font-bold text-white mb-4">Features</h4>
-              <ul className="space-y-2 text-sm">
-                <li>Eligibility Checker</li>
-                <li>Form Validator</li>
-                <li>Photo Analyzer</li>
-                <li>Result Tracker</li>
+              <h4 className="font-semibold text-gray-900 mb-4">Product</h4>
+              <ul className="space-y-3 text-sm text-gray-600">
+                <li className="hover:text-gray-900 cursor-pointer transition-colors">Eligibility Checker</li>
+                <li className="hover:text-gray-900 cursor-pointer transition-colors">Form Validator</li>
+                <li className="hover:text-gray-900 cursor-pointer transition-colors">Photo Analyzer</li>
               </ul>
             </div>
+            
+            {/* Legal */}
             <div>
-              <h4 className="font-bold text-white mb-4">Legal</h4>
-              <ul className="space-y-2 text-sm">
-                <li>Privacy Policy</li>
-                <li>Terms of Service</li>
-                <li>GDPR Compliance</li>
+              <h4 className="font-semibold text-gray-900 mb-4">Legal</h4>
+              <ul className="space-y-3 text-sm text-gray-600">
+                <li className="hover:text-gray-900 cursor-pointer transition-colors">Privacy Policy</li>
+                <li className="hover:text-gray-900 cursor-pointer transition-colors">Terms of Service</li>
               </ul>
             </div>
           </div>
-          <div className="border-t border-gray-800 pt-8 text-center text-sm">
-            <p>© 2025 DV Master. Not affiliated with the U.S. Government. For official DV Lottery information, visit dvprogram.state.gov</p>
+          
+          <div className="border-t border-gray-100 pt-8 text-center text-sm text-gray-500">
+            © 2025 DV Master. Not affiliated with the U.S. Government.
           </div>
         </div>
       </footer>
