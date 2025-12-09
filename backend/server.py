@@ -503,6 +503,162 @@ async def get_application(app_id: str, current_user: User = Depends(get_current_
         raise HTTPException(status_code=404, detail="Application not found")
     return app
 
+# ============ PAYMENT ENDPOINTS ============
+
+@api_router.post("/payments/create-order")
+async def create_payment_order(
+    request: CreatePaymentRequest,
+    current_user: User = Depends(get_current_user)
+):
+    """Create PayPal payment order - returns orderId for frontend"""
+    try:
+        # For MVP, we'll use a simple approach
+        # Generate order ID and store in DB
+        order_id = f"ORDER-{uuid.uuid4()}"
+        
+        payment_record = Payment(
+            user_id=current_user.id,
+            order_id=order_id,
+            amount=request.amount,
+            currency=request.currency,
+            status="created"
+        )
+        
+        payment_doc = payment_record.model_dump()
+        payment_doc['created_at'] = payment_doc['created_at'].isoformat()
+        await db.payments.insert_one(payment_doc)
+        
+        # Return order info for PayPal integration
+        return {
+            "success": True,
+            "order_id": order_id,
+            "amount": request.amount,
+            "currency": request.currency
+        }
+    except Exception as e:
+        logger.error(f"Payment creation error: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.post("/payments/capture-order")
+async def capture_payment_order(
+    request: CapturePaymentRequest,
+    current_user: User = Depends(get_current_user)
+):
+    """Capture completed PayPal payment and update user"""
+    try:
+        # Find payment record
+        payment = await db.payments.find_one({"order_id": request.order_id})
+        if not payment:
+            raise HTTPException(status_code=404, detail="Payment not found")
+        
+        # Update payment status
+        await db.payments.update_one(
+            {"order_id": request.order_id},
+            {
+                "$set": {
+                    "status": "completed",
+                    "paid_at": datetime.now(timezone.utc).isoformat()
+                }
+            }
+        )
+        
+        # Update user hasPaid flag
+        await db.users.update_one(
+            {"id": current_user.id},
+            {"$set": {"hasPaid": True}}
+        )
+        
+        return {
+            "success": True,
+            "message": "Payment completed successfully",
+            "order_id": request.order_id,
+            "hasPaid": True
+        }
+    except Exception as e:
+        logger.error(f"Payment capture error: {str(e)}")
+        raise HTTPException(status_code=500, detail=str(e))
+
+@api_router.get("/payments/verify")
+async def verify_payment(current_user: User = Depends(get_current_user)):
+    """Verify user payment status"""
+    user_doc = await db.users.find_one({"id": current_user.id}, {"_id": 0})
+    return {
+        "hasPaid": user_doc.get("hasPaid", False),
+        "userId": current_user.id
+    }
+
+# ============ ADMIN ENDPOINTS ============
+
+@api_router.get("/admin/stats")
+async def get_admin_stats(admin_user: User = Depends(get_admin_user)):
+    """Get admin dashboard statistics"""
+    total_users = await db.users.count_documents({})
+    paid_users = await db.users.count_documents({"hasPaid": True})
+    unpaid_users = total_users - paid_users
+    total_applications = await db.applications.count_documents({})
+    total_payments = await db.payments.count_documents({"status": "completed"})
+    
+    return {
+        "total_users": total_users,
+        "paid_users": paid_users,
+        "unpaid_users": unpaid_users,
+        "total_applications": total_applications,
+        "total_payments": total_payments
+    }
+
+@api_router.get("/admin/users")
+async def get_all_users(
+    admin_user: User = Depends(get_admin_user),
+    status: str = "all"  # all | paid | unpaid
+):
+    """Get list of all users (admin only)"""
+    query = {}
+    if status == "paid":
+        query["hasPaid"] = True
+    elif status == "unpaid":
+        query["hasPaid"] = False
+    
+    users = await db.users.find(query, {"_id": 0, "password_hash": 0}).to_list(1000)
+    return {"users": users, "count": len(users)}
+
+@api_router.get("/admin/users/{user_id}")
+async def get_user_details(
+    user_id: str,
+    admin_user: User = Depends(get_admin_user)
+):
+    """Get detailed user information (admin only)"""
+    user = await db.users.find_one({"id": user_id}, {"_id": 0, "password_hash": 0})
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    applications = await db.applications.find({"user_id": user_id}, {"_id": 0}).to_list(100)
+    payments = await db.payments.find({"user_id": user_id}, {"_id": 0}).to_list(100)
+    
+    return {
+        "user": user,
+        "applications": applications,
+        "payments": payments
+    }
+
+@api_router.delete("/admin/users/{user_id}")
+async def delete_user(
+    user_id: str,
+    admin_user: User = Depends(get_admin_user)
+):
+    """Delete user (admin only, cannot delete self)"""
+    if user_id == admin_user.id:
+        raise HTTPException(status_code=400, detail="Cannot delete your own account")
+    
+    result = await db.users.delete_one({"id": user_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    # Clean up user data
+    await db.applications.delete_many({"user_id": user_id})
+    await db.payments.delete_many({"user_id": user_id})
+    
+    return {"success": True, "message": "User deleted successfully"}
+
 # ============ HEALTH CHECK ============
 
 @api_router.get("/health")
