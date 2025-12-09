@@ -15,14 +15,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { ALL_COUNTRIES, DV_ELIGIBLE_COUNTRIES } from '@/data/countries';
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
-
-const countries = [
-  'Afghanistan', 'Albania', 'Algeria', 'Ethiopia', 'Egypt', 'Iran', 'Iraq', 'Israel',
-  'Kenya', 'Morocco', 'Nepal', 'Poland', 'Russia', 'Saudi Arabia', 'South Africa',
-  'Spain', 'Turkey', 'Ukraine', 'United Arab Emirates', 'Uzbekistan'
-].sort();
 
 export default function DVFormBuilder() {
   const navigate = useNavigate();
